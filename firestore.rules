@@ -1,14 +1,22 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // الشيتات المحفوظة والملاحظات: القراءة للجميع بدون تسجيل دخول، والكتابة للمسؤول المسجل دخول فقط
+
+    // غيّر الإيميل ده لإيميل المسؤول اللي أنشأته في Firebase Authentication.
+    // أي حساب تاني (حتى لو اتسجل من برا التطبيق) مش هيقدر يكتب أو يحذف.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['ADMIN_EMAIL_HERE@example.com'];
+    }
+
+    // الشيتات المحفوظة والملاحظات: القراءة للجميع بدون تسجيل دخول، والكتابة للمسؤول فقط
     match /datasets/{document=**} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
     match /notes/{noteId} {
       allow read: if true;
-      allow write: if request.auth != null;
+      allow write: if isAdmin();
     }
   }
 }

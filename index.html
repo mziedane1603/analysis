@@ -204,11 +204,44 @@ tbody tr:hover{background:var(--accent-soft)}
 details.panel summary{cursor:pointer;font-weight:700}
 #tblOrders tbody tr{cursor:pointer}
 .foot{margin-top:28px;display:flex;gap:12px;align-items:center;justify-content:center;color:var(--muted);font-size:.82rem}
+.dlt{font-size:.78rem;font-weight:700}.dbad{color:var(--bad)}.dgood{color:var(--good)}.dneu{color:var(--info)}
 @media print{
   body>*:not(#printRoot){display:none!important}
   body{background:#fff;color:#000;padding:0}
   #printRoot{display:block!important}
 }
+/* ---- عرض توضيحي (slideshow) ---- */
+#show{position:fixed;inset:0;z-index:100;background:var(--bg);display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#show.on{display:flex}
+#shBar{height:4px;background:var(--line)}#shBar i{display:block;height:100%;width:0;background:var(--accent)}
+.shHead{display:flex;align-items:center;gap:8px;padding:10px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px))}
+.shHead b{flex:1;color:var(--accent);font-size:1.05rem;min-width:0}
+#shMain{flex:1;min-height:0;padding:0 max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));display:flex;flex-direction:column}
+.shSl{flex:1;min-height:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;animation:shIn .6s}
+@keyframes shIn{from{opacity:0;transform:translateY(12px)}}
+.shSl h2{margin:0;font-size:1.3rem;color:var(--accent)}
+.shCv{flex:1;min-height:220px;position:relative}
+.shCap{background:var(--bg);border-radius:12px;padding:10px 14px;line-height:1.9;font-size:.95rem}
+.shTip{background:var(--accent-soft);border-right:4px solid var(--accent);border-radius:12px;padding:10px 14px;line-height:1.9;font-size:.95rem}
+.shKp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;flex:1;align-content:center}
+.shKp div{background:var(--bg);border-radius:14px;padding:16px;text-align:center}
+.shKp b{display:block;font-size:2.3rem;color:var(--accent);font-weight:800;line-height:1.2}
+.shKp i{display:block;font-style:normal;font-size:.8rem;color:var(--muted)}
+.shKp span{color:var(--muted);font-weight:600}
+.shKp .bad b{color:var(--bad)}.shKp .warn b{color:var(--warn)}
+.shTw{overflow:auto;flex:1;min-height:0}
+.shTw table{font-size:.85rem}
+.shTw td.nm{white-space:normal;min-width:160px;max-width:300px}
+.shTwo{display:grid;gap:12px;flex:1;min-height:0;grid-template-rows:minmax(240px,1fr) minmax(200px,1fr)}
+@media(min-width:900px){.shTwo{grid-template-columns:1.2fr 1fr;grid-template-rows:none}}
+.shFoot{display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px}
+#shDots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:55vw}
+#shDots i{width:9px;height:9px;border-radius:9px;background:var(--line);cursor:pointer;display:block}#shDots i.on{background:var(--accent)}
+.shRec{display:flex;flex-direction:column;gap:8px}
+.shRec div{background:var(--bg);border-radius:12px;padding:10px 14px;line-height:1.8;border-right:4px solid var(--c5)}
+.shRec div.r1{border-right-color:var(--bad)}.shRec div.r2{border-right-color:var(--warn)}.shRec div.r3{border-right-color:var(--info)}
+@media(max-width:720px){.shSl{padding:12px;border-radius:14px}.shSl h2{font-size:1.1rem}.shCv{flex:none;height:280px;min-height:0}.shSl>*{flex:none}.shTw th,.shTw td{padding:6px 8px;font-size:.8rem}.shTwo{display:flex;flex-direction:column;flex:none}.shTwo .shCv{height:260px}.shTw{flex:none}.shKp b{font-size:1.7rem}.shKp div{padding:12px}.shCap,.shTip{font-size:.9rem;padding:8px 10px}}
+@media print{#show{display:none!important}}
 </style>
 
 <div class="wrap">
@@ -220,6 +253,7 @@ details.panel summary{cursor:pointer;font-weight:700}
   <button class="btn primary" id="btnInstall" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 8v6m0 0-2.5-2.5M12 14l2.5-2.5"/></svg>ثبّت التطبيق</button>
   <button class="btn" id="btnCloud" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19z"/></svg>السحابة</button>
   <div class="actions" id="actions" hidden>
+    <button class="btn primary" id="btnShow" type="button">▶ عرض توضيحي</button>
     <button class="btn" id="btnNew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>شيت جديد</button>
     <button class="btn" id="btnCsv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>CSV للنتائج المعروضة</button>
     <button class="btn primary" id="btnXlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>تصدير Excel كامل</button>
@@ -241,7 +275,7 @@ details.panel summary{cursor:pointer;font-weight:700}
     <button role="tab" aria-selected="false" data-tab="items">الأصناف</button>
     <button role="tab" aria-selected="false" data-tab="companies">الشركات</button>
     <button role="tab" aria-selected="false" data-tab="plan">خطة العمل <span class="badge" id="planBadge">0</span></button>
-    <button role="tab" aria-selected="false" data-tab="alerts">التنبيهات <span class="badge" id="alertBadge">0</span></button>
+    <button role="tab" aria-selected="false" data-tab="alerts">قوائم سريعة <span class="badge" id="alertBadge" hidden>0</span></button>
   </nav>
 
   <details class="settings" id="settingsBox"><summary>معايير التحليل</summary><div class="srow">
@@ -250,9 +284,11 @@ details.panel summary{cursor:pointer;font-weight:700}
     <label>تغطية منخفضة أقل من (يوم) <input type="number" id="sCover" min="1" value="15" class="num"></label>
     <label>تغطية مستهدفة للطلب (يوم) <input type="number" id="sTarget" min="1" value="30" class="num"></label>
     <span class="sub" id="refInfo"></span>
+    <div class="sub" id="periodHelp" style="width:100%"></div>
   </div></details>
 
   <section id="tab-overview">
+    <div style="margin-bottom:12px"><button class="btn primary" id="btnShow2" type="button">▶ عرض توضيحي للأصناف والرواكد</button></div>
     <div class="urgent" id="urgent" hidden></div>
     <div class="kpis" id="kpis"></div>
     <div class="grid2">
@@ -292,7 +328,7 @@ details.panel summary{cursor:pointer;font-weight:700}
       <div class="note" id="planHelp" style="margin-bottom:0"></div>
       <div class="sub" id="planSync" style="margin-top:8px"></div>
     </div>
-    <details class="panel" style="margin-bottom:12px"><summary id="ordersSum">طلبيات مقترحة حسب الشركة</summary><div class="tablewrap" style="margin-top:10px"><table id="tblOrders"></table></div></details>
+    <details class="panel" style="margin-bottom:12px"><summary id="ordersSum">طلبيات مقترحة حسب الشركة</summary><div style="margin-top:10px"><button class="btn" id="btnAllPO" type="button">تصدير كل أوامر الشراء Excel</button></div><div class="tablewrap" style="margin-top:10px"><table id="tblOrders"></table></div></details>
     <div class="filters">
       <input type="search" id="pQ" placeholder="ابحث في الخطة بالاسم أو الكود أو الشركة">
       <select id="pCo"></select><select id="pType"></select>
@@ -305,10 +341,16 @@ details.panel summary{cursor:pointer;font-weight:700}
 
   <section id="tab-alerts" hidden><div class="alerts" id="alertsBox"></div></section>
 </main>
-<footer class="foot" id="appFoot" hidden><span>إصدار <span class="num">4</span></span> <button class="btn" id="btnRefresh" type="button">تحديث التطبيق</button></footer>
+<footer class="foot" id="appFoot" hidden><span>إصدار <span class="num">6</span></span> <button class="btn" id="btnRefresh" type="button">تحديث التطبيق</button></footer>
 </div>
 
 <div id="drawer" role="dialog" aria-modal="true"><aside id="dbody"></aside></div>
+<div id="show" role="dialog" aria-modal="true" aria-label="عرض توضيحي">
+  <div id="shBar"><i></i></div>
+  <div class="shHead"><b id="shTitle">عرض توضيحي</b><span class="sub" id="shNo"></span><button class="btn" id="shClose" type="button">✕ إغلاق</button></div>
+  <div id="shMain"></div>
+  <div class="shFoot"><button class="btn" id="shPrev" type="button" aria-label="السابق">▶</button><button class="btn" id="shPlay" type="button" aria-label="إيقاف مؤقت">⏸</button><button class="btn" id="shNext" type="button" aria-label="التالي">◀</button><span id="shDots"></span></div>
+</div>
 <div id="toast" role="status"></div>
 <div id="printRoot"></div>
 
@@ -458,7 +500,7 @@ function analyze(){
 }
 
 /* ---------- ui: overview ---------- */
-function kpi(l,v,n){return `<div class="kpi"><div class="l">${l}</div><div class="v num">${v}</div><div class="n">${n||''}</div></div>`}
+function kpi(l,v,n,d){return `<div class="kpi"><div class="l">${l}</div><div class="v num">${v}</div><div class="n">${n||''}</div>${d?`<div class="n">${d}</div>`:''}</div>`}
 function renderOverview(){
   const sum=k=>rows.reduce((s,r)=>s+(r[k]>0?r[k]:0),0);
   const cnt=s=>rows.filter(r=>r.status===s).length;
@@ -468,14 +510,14 @@ function renderOverview(){
   const balOf=f=>rows.filter(f).reduce((s,r)=>s+(r.bal>0?r.bal:0),0);
   const withBonus=rows.filter(r=>r.bonus>0), withBal=rows.filter(r=>r.bal>0);
   $('#kpis').innerHTML=
-    kpi('إجمالي الأصناف',fmt(rows.length),`${fmt(companies.length)} شركة`)+
-    kpi('أصناف عليها بيع',fmt(sold),`إجمالي الكمية ${fmt(sum('qty'))}`)+
-    kpi('أصناف عليها بونص',fmt(withBonus.length),`إجمالي البونص ${fmt(sum('bonus'))} (${fmt1(sum('bonus')/(sum('qty')||1)*100)}% من الكمية)`)+
-    kpi('أصناف لها رصيد',fmt(withBal.length),`إجمالي الرصيد ${fmt(sum('bal'))}`)+
-    kpi('أصناف نشطة',fmt(cnt('active')+cnt('slow')),`كميتها ${fmt(qOf(r=>r.status==='active'||r.status==='slow'))}`)+
-    kpi('أصناف راكدة',fmt(cnt('stag')),`رصيدها ${fmt(stagVal)} وحدة`)+
-    kpi('نفد وعليه طلب',fmt(cnt('out')),`كمية مبيعاتها ${fmt(qOf(r=>r.status==='out'))}`)+
-    kpi('أصناف تحتاج طلب',fmt(cnt('low')),`رصيدها ${fmt(balOf(r=>r.status==='low'))} · تغطية أقل من ${$('#sCover').value} يوم`);
+    kpi('إجمالي الأصناف',fmt(rows.length),`${fmt(companies.length)} شركة`,kd('items'))+
+    kpi('أصناف عليها بيع',fmt(sold),`إجمالي الكمية ${fmt(sum('qty'))}`,kd('sold'))+
+    kpi('أصناف عليها بونص',fmt(withBonus.length),`إجمالي البونص ${fmt(sum('bonus'))} (${fmt1(sum('bonus')/(sum('qty')||1)*100)}% من الكمية)`,kd('withBonus'))+
+    kpi('أصناف لها رصيد',fmt(withBal.length),`إجمالي الرصيد ${fmt(sum('bal'))}`,kd('withBal'))+
+    kpi('أصناف نشطة',fmt(cnt('active')+cnt('slow')),`كميتها ${fmt(qOf(r=>r.status==='active'||r.status==='slow'))}`,kd('active'))+
+    kpi('أصناف راكدة',fmt(cnt('stag')),`رصيدها ${fmt(stagVal)} وحدة`,kd('stag',true))+
+    kpi('نفد وعليه طلب',fmt(cnt('out')),`كمية مبيعاتها ${fmt(qOf(r=>r.status==='out'))}`,kd('out',true))+
+    kpi('أصناف تحتاج طلب',fmt(cnt('low')),`رصيدها ${fmt(balOf(r=>r.status==='low'))} · تغطية أقل من ${$('#sCover').value} يوم`,kd('low',true));
   const order=['active','slow','low','out','stag','dead','ret'];
   const colors={active:css('--good'),slow:css('--info'),low:css('--warn'),out:css('--bad'),stag:css('--c6'),dead:css('--c5'),ret:css('--c2')};
   doughnut('chStatus',order.map(k=>STATUS[k].t),order.map(cnt),order.map(k=>colors[k]));
@@ -774,7 +816,7 @@ function renderPlan(){
   const og={};open.filter(a=>a.order>0).forEach(a=>{const c=a.r.company,o=og[c]||(og[c]={n:0,u:0,crit:0});o.n++;o.u+=a.order;if(a.prio==='crit')o.crit++});
   const ol=Object.entries(og).sort((a,b)=>b[1].crit-a[1].crit||b[1].n-a[1].n);
   planOrders=ol;
-  $('#tblOrders').innerHTML=`<thead><tr><th>الشركة</th><th class="n">أصناف للطلب</th><th class="n">حرج</th><th class="n">إجمالي الكمية المقترحة</th></tr></thead><tbody>${ol.map(([c,o])=>`<tr data-oco="${esc(c)}"><td>${esc(c)}</td><td class="n num">${fmt(o.n)}</td><td class="n num">${fmt(o.crit)}</td><td class="n num">${fmt(o.u)}</td></tr>`).join('')||'<tr><td colspan="4" style="text-align:center;padding:16px;color:var(--muted)">مفيش طلبيات مقترحة</td></tr>'}</tbody>`;
+  $('#tblOrders').innerHTML=`<thead><tr><th>الشركة</th><th class="n">أصناف للطلب</th><th class="n">حرج</th><th class="n">إجمالي الكمية المقترحة</th><th></th></tr></thead><tbody>${ol.map(([c,o])=>`<tr data-oco="${esc(c)}"><td>${esc(c)}</td><td class="n num">${fmt(o.n)}</td><td class="n num">${fmt(o.crit)}</td><td class="n num">${fmt(o.u)}</td><td><button class="btn" type="button" data-po="${esc(c)}" style="padding:3px 10px">أمر شراء</button></td></tr>`).join('')||'<tr><td colspan="5" style="text-align:center;padding:16px;color:var(--muted)">مفيش طلبيات مقترحة</td></tr>'}</tbody>`;
   $('#ordersSum').textContent=`طلبيات مقترحة حسب الشركة (${fmt(ol.length)} شركة)`;
   // مساعد الخطة
   const top=ol.slice(0,3).map(([c,o])=>`${esc(c)} (${fmt(o.n)} صنف)`).join('، ');
@@ -803,6 +845,7 @@ function actCard(a){
     snap=`<div class="sub">وقت التنفيذ (${esc(x.snap.ref)}): رصيد <span class="num">${fmt(was)}</span>${now!=null?`، دلوقتي <span class="num">${fmt(now)}</span>`:''}</div>`;
     if(!a.resolved)snap+=`<div class="warnline">اتسجّل إنه اتنفذ لكن المشكلة لسه قائمة في الشيت الحالي.</div>`;
   }
+  if(x.s==='doing'&&x.u&&Date.now()-x.u>7*864e5)snap+=`<div class="warnline">جاري من أكتر من ${Math.floor((Date.now()-x.u)/864e5)} يوم. راجعه.</div>`;
   return `<div class="act ${stt==='done'?'is-done':''}" data-k="${esc(a.k)}" data-t="${a.type}">
    <div class="ic-top"><div class="ic-name">${esc(name)}</div>${a.resolved?'<span class="pill p-good">اتحلت</span>':`<span class="pill ${PRIO[a.prio].c}">${PRIO[a.prio].t}</span>`}</div>
    <div class="sub">${esc(co)} · <span class="num">${esc(code)}</span> · ${ATYPE[a.type]}</div>
@@ -862,6 +905,63 @@ function fillPlanFilters(){
   $('#pType').innerHTML='<option value="">كل الأنواع</option>'+Object.entries(ATYPE).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
 }
 
+/* ---------- إعدادات محفوظة + مقارنة مع آخر تحديث + أوامر الشراء ---------- */
+const SK='zain_settings_v1',SUMK='zain_sum_v1';
+let savedSet={},periodManual=false,autoPeriod=1,deltaBase=null;
+try{savedSet=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
+periodManual=!!savedSet.sPeriod;
+['sStag','sCover','sTarget'].forEach(id=>{if(savedSet[id])$('#'+id).value=savedSet[id]});
+function saveSettings(){
+  const o={sStag:$('#sStag').value,sCover:$('#sCover').value,sTarget:$('#sTarget').value};
+  if(periodManual)o.sPeriod=$('#sPeriod').value;
+  savedSet=o;try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}
+}
+function periodNote(){
+  $('#periodHelp').innerHTML=`الكمية في الشيت = مبيعات كام يوم؟ الفترة دي (${periodManual?'مضبوطة يدوي':'تلقائية من أقدم تاريخ في الشيت'}) بتحدد متوسط البيع اليومي والطلب المقترح، فاكتبها بدقة. ${periodManual?'<button class="btn" id="btnAutoPeriod" type="button" style="padding:2px 10px">رجوع للتلقائي</button>':''}`;
+}
+function summaryOf(){
+  const c=x=>rows.filter(r=>r.status===x).length;
+  return {ref:dstr(ref),items:rows.length,sold:rows.filter(r=>r.qty>0).length,withBonus:rows.filter(r=>r.bonus>0).length,withBal:rows.filter(r=>r.bal>0).length,active:c('active')+c('slow'),stag:c('stag'),out:c('out'),low:c('low')};
+}
+function trackSummary(){
+  let st={};try{st=JSON.parse(localStorage.getItem(SUMK)||'{}')||{}}catch(e){}
+  const cur=summaryOf();
+  if(st.cur&&st.cur.ref!==cur.ref){deltaBase=st.cur;st={cur,prev:st.cur}}
+  else if(st.cur){deltaBase=st.prev||null;st.cur=cur}
+  else{deltaBase=null;st={cur}}
+  try{localStorage.setItem(SUMK,JSON.stringify(st))}catch(e){}
+}
+function kd(key,badUp){
+  if(!deltaBase||deltaBase[key]==null)return '';
+  const cur=summaryOf()[key],d=cur-deltaBase[key];
+  if(!d)return `<span class="dlt">زي ${deltaBase.ref}</span>`;
+  const cls=badUp?(d>0?'dbad':'dgood'):'dneu';
+  return `<span class="dlt ${cls}">${d>0?'▲':'▼'} ${fmt(Math.abs(d))} عن ${deltaBase.ref}</span>`;
+}
+/* أمر شراء للشركة */
+const safeSheet=n=>String(n).replace(/[\\\/\?\*\[\]:]/g,' ').trim().slice(0,28)||'شركة';
+function poAOA(co){
+  const list=planRows.filter(a=>isOpen(a)&&a.order>0&&a.r.company===co).sort((x,y)=>y.score-x.score);
+  return [[`أمر شراء مقترح - ${co}`],[`التاريخ المرجعي: ${dstr(ref)}`,`تغطية مستهدفة: ${+$('#sTarget').value||30} يوم`],[],
+   ['الكود','الصنف','الأولوية','الرصيد الحالي','متوسط البيع اليومي','تغطية (يوم)','الكمية المقترحة','الكمية المطلوبة'],
+   ...list.map(a=>[a.r.code,a.r.name,PRIO[a.prio].t,a.r.bal,a.r.daily?+a.r.daily.toFixed(2):0,a.r.cover==null?'':+a.r.cover.toFixed(1),a.order,'']),
+   [],['','','','','','إجمالي المقترح',list.reduce((s,a)=>s+a.order,0),'']];
+}
+function exportPO(co){
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};
+  const ws=XLSX.utils.aoa_to_sheet(poAOA(co));ws['!cols']=[12,40,9,12,14,11,14,14].map(w=>({wch:w}));
+  XLSX.utils.book_append_sheet(wb,ws,safeSheet(co));
+  saveFile('أمر-شراء-'+safeSheet(co)+'.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+}
+function exportAllPO(){
+  if(!planOrders.length){toast('مفيش طلبيات مقترحة');return}
+  const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};const used=new Set();
+  planOrders.forEach(([co])=>{let n=safeSheet(co),i=2;while(used.has(n))n=safeSheet(co).slice(0,25)+' '+i++;used.add(n);
+    const ws=XLSX.utils.aoa_to_sheet(poAOA(co));ws['!cols']=[12,40,9,12,14,11,14,14].map(w=>({wch:w}));XLSX.utils.book_append_sheet(wb,ws,n)});
+  saveFile('أوامر-الشراء-كلها.xlsx',new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+}
+addEventListener('online',()=>{if(typeof pushNotes==='function'){pullNotes().then(pushNotes)}});
+
 /* ---------- wiring ---------- */
 function loadWorkbook(buf,name){
   try{
@@ -870,14 +970,15 @@ function loadWorkbook(buf,name){
     ingest(out,name,{missing,incomplete});
   }catch(e){toast('تعذر قراءة الملف: '+e.message)}
 }
-function ingest(out,name,q,period){
+function ingest(out,name,q,period,cloudPrev){
   rows=out;fileName=name;quality=q;
   const dates=rows.flatMap(r=>[r.ls,r.lp]).filter(Boolean);
   ref=dates.length?new Date(Math.max(...dates)):new Date();
   const mn=dates.length?new Date(Math.min(...dates)):ref;
-  $('#sPeriod').value=period||Math.max(1,Math.round((ref-mn)/DAY)+1);
+  autoPeriod=Math.max(1,Math.round((ref-mn)/DAY)+1);$('#sPeriod').value=period||(periodManual&&savedSet.sPeriod)||autoPeriod;periodNote();
   $('#refInfo').textContent=`التاريخ المرجعي ${dstr(ref)} (أحدث تاريخ في الشيت)`;
   analyze();
+  if(cloudPrev!==undefined)deltaBase=cloudPrev;else trackSummary();
   const co=$('#fCo');co.innerHTML='<option value="">كل الشركات</option>'+companies.map(c=>c.name).sort((a,b)=>a.localeCompare(b,'ar')).map(n=>`<option>${esc(n)}</option>`).join('');
   $('#fSt').innerHTML='<option value="">كل الحالات</option>'+Object.entries(STATUS).map(([k,v])=>`<option value="${k}">${v.t}</option>`).join('');
   view={q:'',co:'',st:'',abc:'',sort:'qty',dir:-1,page:0,PS:50};$('#q').value='';$('#fAbc').value='';
@@ -949,7 +1050,7 @@ async function cloudSave(){
     for(let i=0;i<n;i+=20){const b=fb.db.batch();
       for(let j=i;j<Math.min(n,i+20);j++)b.set(col.doc(id).collection('chunks').doc(String(j).padStart(3,'0')),{i:j,json:JSON.stringify(raw.slice(j*CH,(j+1)*CH))});
       await b.commit()}
-    await col.doc(id).set({name:fileName,count:rows.length,chunks:n,period:+$('#sPeriod').value,incomplete:quality.incomplete||0,by:fbUser.email,savedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    await col.doc(id).set({name:fileName,count:rows.length,chunks:n,period:+$('#sPeriod').value,incomplete:quality.incomplete||0,prev:deltaBase||null,by:fbUser.email,savedAt:firebase.firestore.FieldValue.serverTimestamp()});
     cloudMsg='تم حفظ الشيت على السحابة';cloudList=null;
   }catch(e){cloudMsg=fbErr(e)}
   cloudBusy=false;renderCloud();if(fbUser&&!cloudList)loadList();
@@ -961,7 +1062,7 @@ async function cloudOpenSet(id,silent){
     const m=meta.data(),sn=await col.doc(id).collection('chunks').orderBy('i').get();
     const out=[];sn.docs.forEach(d=>JSON.parse(d.data().json).forEach(a=>out.push({code:a[0],name:a[1],company:a[2],qty:a[3],bonus:a[4],bal:a[5],ls:a[6]?new Date(a[6]):null,lp:a[7]?new Date(a[7]):null})));
     cloudBusy=false;cloudMsg='';
-    ingest(out,m.name,{missing:[],incomplete:m.incomplete||0},m.period);
+    ingest(out,m.name,{missing:[],incomplete:m.incomplete||0},m.period,m.prev||null);
     if(!silent){$('#drawer').classList.remove('open');cloudOpen=false;toast('تم فتح الشيت المحفوظ')}
   }catch(e){cloudBusy=false;cloudMsg=fbErr(e);if(silent){$('#fileInfo').textContent='ارفع شيت الأصناف علشان يبدأ التحليل';toast(cloudMsg)}else renderCloud()}
 }
@@ -974,6 +1075,143 @@ async function cloudDelete(id){
   }catch(e){cloudMsg=fbErr(e)}
   cloudBusy=false;renderCloud();if(!cloudList)loadList();
 }
+/* ---------- عرض توضيحي للأصناف والرواكد ---------- */
+let SH={i:0,t:0,paused:false,tm:null,ch:null,list:[],DUR:14000};
+const shSum=(a,f)=>a.reduce((s,r)=>s+f(r),0);
+const shPct=(a,b)=>b?Math.round(a/b*100):0;
+const shTbl=(h,body)=>`<div class="shTw"><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>`;
+const shVal={id:'shVal',afterDatasetsDraw(c){
+  if(!c.options.plugins.shVal||c.config.type!=='bar')return;
+  const ctx=c.ctx,hz=c.options.indexAxis==='y';ctx.save();ctx.font='700 12px Cairo';ctx.fillStyle=css('--ink');ctx.textBaseline='middle';
+  c.getDatasetMeta(0).data.forEach((b,i)=>{const v=c.data.datasets[0].data[i];if(v==null)return;
+    if(hz){ctx.textAlign='left';ctx.fillText(fmt(v),b.x+6,b.y)}else{ctx.textAlign='center';ctx.fillText(fmt(v),b.x,b.y-9)}});
+  ctx.restore()}};
+function shBar(labels,data,color,hz){const o=baseOpts();o.indexAxis=hz?'y':'x';o.plugins.legend.display=false;o.plugins.shVal=true;o.layout={padding:hz?{right:46}:{top:20}};
+  const sc={ticks:{color:css('--muted'),font:{family:'Cairo'}},grid:{color:css('--line')}};o.scales={x:sc,y:{...sc,grid:hz?{display:false}:{color:css('--line')}}};
+  return{type:'bar',data:{labels,datasets:[{data,backgroundColor:color,borderRadius:4}]},options:o,plugins:[shVal]}}
+function shDonut(labels,data,colors){const o=baseOpts();o.plugins.legend.position='bottom';o.cutout='58%';
+  return{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:colors,borderColor:css('--surface'),borderWidth:2}]},options:o}}
+function shSlides(){
+  const stagD=+$('#sStag').value||60, tgt=+$('#sTarget').value||30, lowC=+$('#sCover').value||15;
+  const N=rows.length, cnt=s=>rows.filter(r=>r.status===s).length;
+  const pos=r=>r.qty>0?r.qty:0, bp=r=>r.bal>0?r.bal:0;
+  const totQ=shSum(rows,pos), totB=shSum(rows,bp);
+  const sold=rows.filter(r=>r.qty>0).length;
+  const act=rows.filter(r=>r.status==='active'||r.status==='slow');
+  const stag=rows.filter(r=>r.status==='stag'), out=rows.filter(r=>r.status==='out'), low=rows.filter(r=>r.status==='low'), ret=rows.filter(r=>r.status==='ret');
+  const stagB=shSum(stag,bp), stagP=shPct(stag.length,N);
+  const sug=r=>Math.max(0,Math.ceil(r.daily*tgt-Math.max(0,r.bal)));
+  const SL=[];
+  const kp=(c,v,l,s)=>`<div class="${c||''}"><b>${fmt(v)}</b><span>${l}</span>${s?`<i>${s}</i>`:''}</div>`;
+  /* 1 */
+  SL.push({t:'نظرة عامة',x:`الشيت فيه <b>${fmt(N)}</b> صنف من <b>${fmt(companies.length)}</b> شركة. اتباع منهم فعلاً <b>${fmt(sold)}</b> صنف (بكمية ${fmt(totQ)} وحدة)، و<b>${fmt(act.length)}</b> صنف شغال بشكل طبيعي. الأهم إن فيه <b>${fmt(stag.length)}</b> صنف راكد (${stagP}% من الأصناف) رصيده ${fmt(stagB)} وحدة.`,
+    tip:'اتفرج بالترتيب: حالة الأصناف، الشركات، الرواكد بالتفصيل، النواقص، وفي الآخر التوصيات.',
+    h:`<div class="shKp">${kp('',N,'إجمالي الأصناف','كمية المبيعات '+fmt(totQ))}${kp('',sold,'أصناف عليها بيع')}${kp('',act.length,'أصناف نشطة')}${kp('warn',stag.length,'أصناف راكدة','رصيدها '+fmt(stagB))}${kp('bad',out.length,'نفد وعليه طلب')}${kp('warn',low.length,'تحتاج طلب')}</div>`});
+  /* 2 */
+  const order=['active','slow','low','out','stag','dead','ret'],col={active:css('--good'),slow:css('--info'),low:css('--warn'),out:css('--bad'),stag:css('--c6'),dead:css('--c5'),ret:css('--c2')};
+  const big=order.map(k=>[k,cnt(k)]).sort((a,b)=>b[1]-a[1])[0];
+  SL.push({t:'حالة الأصناف',x:`أكبر مجموعة "${STATUS[big[0]].t}" بـ <b>${fmt(big[1])}</b> صنف. الرواكد <b>${fmt(stag.length)}</b>، ونفد وعليه طلب <b>${fmt(out.length)}</b>، ومحتاج طلب <b>${fmt(low.length)}</b>.`,
+    tip:'الراكد والنافد والمحتاج طلب هم اللي محتاجين تحرك. الباقي تمام.',
+    h:`<div class="shTwo"><div class="shCv"><canvas id="shCv"></canvas></div>${shTbl(['الحالة','عدد الأصناف','الكمية','الرصيد'],order.map(k=>{const a=rows.filter(r=>r.status===k);return`<tr><td>${STATUS[k].t}</td><td class="n num">${fmt(a.length)}</td><td class="n num">${fmt(shSum(a,pos))}</td><td class="n num">${fmt(shSum(a,bp))}</td></tr>`}).join(''))}</div>`,
+    c:()=>shDonut(order.map(k=>`${STATUS[k].t} (${fmt(cnt(k))})`),order.map(cnt),order.map(k=>col[k]))});
+  /* 3 */
+  const ab=k=>rows.filter(r=>r.abc===k), A=ab('A'),B=ab('B'),C=ab('C');
+  SL.push({t:'تصنيف ABC',x:`أصناف <b>A</b> عددها <b>${fmt(A.length)}</b> بس (${shPct(A.length,sold)}% من الأصناف اللي اتباعت) وبتجيب حوالي 80% من الكمية. أصناف B عددها ${fmt(B.length)} وC عددها ${fmt(C.length)}.`,
+    tip:'ركّز المخزون والمتابعة على أصناف A: نفادها بيوجع أكتر من أي حاجة تانية.',
+    h:`<div class="shTwo"><div class="shCv"><canvas id="shCv"></canvas></div>${shTbl(['التصنيف','عدد الأصناف','% من الأصناف','الكمية','% من الكمية'],[['A',A],['B',B],['C',C]].map(([k,a])=>`<tr><td>${k}</td><td class="n num">${fmt(a.length)}</td><td class="n num">${shPct(a.length,sold)}%</td><td class="n num">${fmt(shSum(a,pos))}</td><td class="n num">${shPct(shSum(a,pos),totQ)}%</td></tr>`).join(''))}</div>`,
+    c:()=>shDonut([`A (${fmt(A.length)})`,`B (${fmt(B.length)})`,`C (${fmt(C.length)})`],[A.length,B.length,C.length],[css('--c1'),css('--c3'),css('--c2')])});
+  /* 4 */
+  const tc=[...companies].sort((a,b)=>b.qty-a.qty).slice(0,10), tq=shSum(companies,c=>c.qty), sh3=shPct(shSum(tc.slice(0,3),c=>c.qty),tq);
+  if(tc.length)SL.push({t:'أكبر الشركات بالكمية المباعة',x:`${esc(tc[0].name)} الأولى بكمية <b>${fmt(tc[0].qty)}</b> وحدة (${fmt1(tc[0].share)}%) من <b>${fmt(tc[0].items)}</b> صنف. أول 3 شركات بس ${sh3}% من إجمالي الكمية.`,
+    tip:sh3>50?'التركيز عالي في أول 3 شركات: أي تأخير في توريدهم بيأثر على كل المبيعات.':'التوزيع متوازن نسبياً بين الشركات، وده ميزة.',
+    h:`<div class="shCv"><canvas id="shCv"></canvas></div>`,c:()=>shBar(tc.map(c=>c.name.slice(0,LBL())),tc.map(c=>c.qty),css('--c3'),true)});
+  /* 5 */
+  const ti=[...rows].sort((a,b)=>b.qty-a.qty).slice(0,10);
+  if(ti.length&&ti[0].qty>0)SL.push({t:'أعلى 10 أصناف مبيعاً',x:`أكتر صنف مبيعاً <b>${esc(ti[0].name)}</b> بـ ${fmt(ti[0].qty)} وحدة. أول 10 أصناف بس بيمثلوا ${shPct(shSum(ti,pos),totQ)}% من إجمالي الكمية.`,
+    tip:'دي أصناف الحياة للشركة: تأكد دايماً إن رصيدها يكفي أكتر من التغطية المستهدفة.',
+    h:`<div class="shCv"><canvas id="shCv"></canvas></div>`,c:()=>shBar(ti.map(r=>r.name.slice(0,LBL())),ti.map(r=>r.qty),css('--c1'),true)});
+  /* 6 stagnant overview */
+  const noDate=stag.filter(r=>r.dSale==null).length, recentBuy=stag.filter(r=>r.dBuy!=null&&r.dBuy<=60);
+  SL.push({t:'الرواكد: الصورة الكبيرة',x:`فيه <b>${fmt(stag.length)}</b> صنف راكد، يعني ${stagP}% من أصناف الشيت. رصيدهم ${fmt(stagB)} وحدة (${shPct(stagB,totB)}% من إجمالي الرصيد). الراكد هنا = له رصيد وما اتباعش من أكتر من ${stagD} يوم، منهم ${fmt(noDate)} صنف مالهوش تاريخ بيع أصلاً.`,
+    tip:'الرصيد الراكد فلوس واقفة ومساحة تخزين وخطر انتهاء صلاحية. كل صنف هنا محتاج قرار: عرض، تصريف، أو مرتجع للشركة.',
+    h:`<div class="shKp">${kp('warn',stag.length,'صنف راكد',stagP+'% من الأصناف')}${kp('warn',stagB,'وحدة رصيد راكد',shPct(stagB,totB)+'% من الرصيد')}${kp('',noDate,'بدون تاريخ بيع')}${kp('bad',recentBuy.length,'اتشترى آخر 60 يوم ولسه راكد')}</div>`});
+  /* 7 by age */
+  const edges=[stagD,...[90,180,365].filter(e=>e>stagD)], bk=[];
+  edges.forEach((e,i)=>{const hi=edges[i+1];bk.push({l:hi?`${e+1}–${hi} يوم`:`أكتر من ${e} يوم`,f:r=>r.dSale!=null&&r.dSale>e&&(!hi||r.dSale<=hi)})});
+  bk.push({l:'بدون تاريخ بيع',f:r=>r.dSale==null});
+  bk.forEach(b=>{const a=stag.filter(b.f);b.n=a.length;b.b=shSum(a,bp)});
+  const bigB=[...bk].sort((a,b)=>b.n-a.n)[0];
+  if(stag.length)SL.push({t:'الرواكد حسب مدة الركود',x:`أكبر شريحة "${bigB.l}" بـ <b>${fmt(bigB.n)}</b> صنف. كل ما المدة تطول كل ما فرصة التصريف بسعر كويس بتقل وخطر الصلاحية بيزيد.`,
+    tip:'ابدأ بالشرائح الأقدم: غالباً مفيش حل غير مرتجع للشركة أو تصريف بخصم.',
+    h:`<div class="shTwo"><div class="shCv"><canvas id="shCv"></canvas></div>${shTbl(['مدة الركود','عدد الأصناف','الرصيد'],bk.map(b=>`<tr><td>${b.l}</td><td class="n num">${fmt(b.n)}</td><td class="n num">${fmt(b.b)}</td></tr>`).join(''))}</div>`,
+    c:()=>shBar(bk.map(b=>b.l),bk.map(b=>b.n),css('--c6'),false)});
+  /* 8 by company */
+  const sc=[...companies].filter(c=>c.stag>0).sort((a,b)=>b.stag-a.stag).slice(0,10);
+  if(sc.length)SL.push({t:'الرواكد حسب الشركة',x:`أكتر شركة فيها رواكد ${esc(sc[0].name)} بـ <b>${fmt(sc[0].stag)}</b> صنف (${shPct(sc[0].stag,sc[0].items)}% من أصنافها). أول ${sc.length} شركات فيهم ${fmt(shSum(sc,c=>c.stag))} صنف راكد من ${fmt(stag.length)}.`,
+    tip:'اتكلم مع الشركات دي في مرتجعات أو عروض تحريك، وقلّل الطلب منهم لحد ما الرواكد تتصرف.',
+    h:`<div class="shTwo"><div class="shCv"><canvas id="shCv"></canvas></div>${shTbl(['الشركة','أصناف راكدة','% من أصنافها','رصيد راكد'],sc.map(c=>`<tr><td class="nm">${esc(c.name)}</td><td class="n num">${fmt(c.stag)}</td><td class="n num">${shPct(c.stag,c.items)}%</td><td class="n num">${fmt(shSum(stag.filter(r=>r.company===c.name),bp))}</td></tr>`).join(''))}</div>`,
+    c:()=>shBar(sc.map(c=>c.name.slice(0,LBL())),sc.map(c=>c.stag),css('--c6'),true)});
+  /* 9 top stagnant by balance */
+  const ts=[...stag].sort((a,b)=>b.bal-a.bal).slice(0,15);
+  if(ts.length)SL.push({t:'أكبر الرواكد رصيداً',x:`أكبر راكد رصيداً <b>${esc(ts[0].name)}</b> (${esc(ts[0].company)}) برصيد ${fmt(ts[0].bal)} وحدة. أول ${ts.length} صنف رصيدهم ${fmt(shSum(ts,bp))} وحدة، يعني ${shPct(shSum(ts,bp),stagB)}% من الرصيد الراكد كله.`,
+    tip:'حل أول 15 صنف بيفك أغلب الرصيد الراكد. ابدأ بيهم.',
+    h:shTbl(['الصنف','الشركة','الرصيد','من كام يوم اتباع','من كام يوم اتشترى'],ts.map(r=>`<tr><td class="nm">${esc(r.name)}</td><td>${esc(r.company)}</td><td class="n num">${fmt(r.bal)}</td><td class="n num">${r.dSale==null?'ما اتباعش':fmt(r.dSale)}</td><td class="n num">${r.dBuy==null?'-':fmt(r.dBuy)}</td></tr>`).join(''))});
+  /* 10 recent purchase */
+  if(recentBuy.length){const rb=[...recentBuy].sort((a,b)=>b.bal-a.bal).slice(0,12);
+    SL.push({t:'اتشتروا حديثاً ولسه راكدين',x:`<b>${fmt(recentBuy.length)}</b> صنف راكد اتشترى في آخر 60 يوم، رصيدهم ${fmt(shSum(recentBuy,bp))} وحدة. دول أخطر نوع: الشراء اتكرر على صنف مش بيتباع.`,
+      tip:'راجع قرار الشراء ده مع المشتريات، ووقّف الطلب التلقائي على الأصناف دي.',
+      h:shTbl(['الصنف','الشركة','الرصيد','من كام يوم اتباع','من كام يوم اتشترى'],rb.map(r=>`<tr><td class="nm">${esc(r.name)}</td><td>${esc(r.company)}</td><td class="n num">${fmt(r.bal)}</td><td class="n num">${r.dSale==null?'ما اتباعش':fmt(r.dSale)}</td><td class="n num">${fmt(r.dBuy)}</td></tr>`).join(''))})}
+  /* 11 out */
+  if(out.length){const o=[...out].sort((a,b)=>b.qty-a.qty).slice(0,12), oA=out.filter(r=>r.abc==='A').length;
+    SL.push({t:'نفد وعليه طلب',x:`<b>${fmt(out.length)}</b> صنف رصيده خلص وكان بيتباع، منهم <b>${fmt(oA)}</b> من أصناف A. كل يوم نفاد بيعني بيع ضايع.`,
+      tip:'اطلب أصناف A أولاً النهارده. الكمية المقترحة محسوبة على تغطية '+tgt+' يوم.',
+      h:shTbl(['الصنف','الشركة','التصنيف','الكمية المباعة','الطلب المقترح'],o.map(r=>`<tr><td class="nm">${esc(r.name)}</td><td>${esc(r.company)}</td><td>${r.abc}</td><td class="n num">${fmt(r.qty)}</td><td class="n num">${fmt(sug(r))}</td></tr>`).join(''))})}
+  /* 12 low */
+  if(low.length){const l=[...low].sort((a,b)=>(a.cover??1e9)-(b.cover??1e9)).slice(0,12);
+    SL.push({t:'أصناف تحتاج طلب',x:`<b>${fmt(low.length)}</b> صنف تغطيته أقل من ${lowC} يوم، ${fmt(low.filter(r=>r.cover!=null&&r.cover<7).length)} منهم أقل من أسبوع.`,
+      tip:'الجدول مرتب من الأقل تغطية. ابعت الطلب قبل ما يتحول لنفاد.',
+      h:shTbl(['الصنف','الشركة','التصنيف','الرصيد','التغطية (يوم)','الطلب المقترح'],l.map(r=>`<tr><td class="nm">${esc(r.name)}</td><td>${esc(r.company)}</td><td>${r.abc}</td><td class="n num">${fmt(r.bal)}</td><td class="n num">${fmt1(r.cover)}</td><td class="n num">${fmt(sug(r))}</td></tr>`).join(''))})}
+  /* 13 recs */
+  const outA=out.filter(r=>r.abc==='A').length;let open=null;try{open=planRows.filter(isOpen).length}catch(e){}
+  const rec=[];
+  if(outA)rec.push(['r1',`اطلب <b>${fmt(outA)}</b> صنف من أصناف A نافد حالاً.`]);
+  if(low.length)rec.push(['r2',`راجع <b>${fmt(low.length)}</b> صنف تغطيته قليلة وابعت طلبياتها.`]);
+  if(stag.length)rec.push(['r2',`صرّف أو رجّع <b>${fmt(stag.length)}</b> صنف راكد (رصيد ${fmt(stagB)} وحدة). ابدأ بالأقدم وبأكبر رصيد.`]);
+  if(recentBuy.length)rec.push(['r1',`وقّف الشراء على <b>${fmt(recentBuy.length)}</b> صنف راكد اتشترى حديثاً.`]);
+  if(ret.length)rec.push(['r3',`راجع <b>${fmt(ret.length)}</b> صنف كميته بالسالب (مرتجعات أو خطأ إدخال).`]);
+  if(open!=null)rec.push(['r3',`خطة العمل فيها <b>${fmt(open)}</b> إجراء مفتوح. افتحها وسجّل اللي اتعمل.`]);
+  SL.push({t:'التوصيات',x:'خلاصة اللي محتاج تعمله بالترتيب.',tip:'ملاحظاتك في خطة العمل بتفضل محفوظة حتى لو حدّثت الشيت.',
+    h:`<div class="shRec">${rec.map(([c,t])=>`<div class="${c}">${t}</div>`).join('')||'<div>مفيش حاجة عاجلة. الوضع تمام.</div>'}</div><div><button class="btn primary" id="shGoPlan" type="button">افتح خطة العمل</button></div>`});
+  return SL;
+}
+function shDraw(){
+  const s=SH.list[SH.i];if(!s)return;
+  if(SH.ch){SH.ch.destroy();SH.ch=null}
+  $('#shMain').innerHTML=`<div class="shSl"><h2>${s.t}</h2>${s.h}<div class="shCap">${s.x}</div><div class="shTip">💡 ${s.tip}</div></div>`;
+  $('#shNo').textContent=`${SH.i+1} / ${SH.list.length}`;
+  $$('#shDots i').forEach((d,i)=>d.classList.toggle('on',i===SH.i));
+  if(s.c&&typeof Chart!=='undefined'){const cv=$('#shCv');if(cv){try{SH.ch=new Chart(cv,s.c())}catch(e){}}}
+  const g=$('#shGoPlan');if(g)g.onclick=()=>{shClose();setTab('plan')};
+  SH.t=performance.now();$('#shBar i').style.width='0';
+}
+function shGo(n){const L=SH.list.length;SH.i=(n+L)%L;shDraw()}
+function shTick(){if(SH.paused||!$('#show').classList.contains('on'))return;const p=(performance.now()-SH.t)/SH.DUR;$('#shBar i').style.width=Math.min(100,p*100)+'%';if(p>=1){if(SH.i<SH.list.length-1)shGo(SH.i+1);else{SH.paused=true;$('#shPlay').textContent='▶'}}}
+function shOpen(){
+  if(!rows.length)return;
+  SH.list=shSlides();SH.i=0;SH.paused=false;$('#shPlay').textContent='⏸';
+  $('#shTitle').textContent='عرض توضيحي · الأصناف والرواكد';
+  $('#shDots').innerHTML=SH.list.map((_,i)=>`<i data-i="${i}"></i>`).join('');
+  $('#show').classList.add('on');document.body.style.overflow='hidden';
+  shDraw();clearInterval(SH.tm);SH.tm=setInterval(shTick,100);
+}
+function shClose(){$('#show').classList.remove('on');document.body.style.overflow='';clearInterval(SH.tm);if(SH.ch){SH.ch.destroy();SH.ch=null}}
+$('#btnShow').onclick=$('#btnShow2').onclick=shOpen;
+$('#shClose').onclick=shClose;$('#shNext').onclick=()=>shGo(SH.i+1);$('#shPrev').onclick=()=>shGo(SH.i-1);
+$('#shPlay').onclick=()=>{SH.paused=!SH.paused;$('#shPlay').textContent=SH.paused?'▶':'⏸';if(!SH.paused)SH.t=performance.now()};
+$('#shDots').onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!=null)shGo(+i)};
+document.addEventListener('keydown',e=>{if(!$('#show').classList.contains('on'))return;if(e.key==='Escape')shClose();else if(e.key==='ArrowLeft')shGo(SH.i+1);else if(e.key==='ArrowRight')shGo(SH.i-1);else if(e.key===' '){e.preventDefault();$('#shPlay').click()}});
+(function(){let x0=null;const m=$('#shMain');m.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});m.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>70)shGo(SH.i+(d<0?1:-1))},{passive:true})})();
+
 function refreshAll(){renderOverview();renderItems();renderCompanies();renderAlerts();renderPlan()}
 function setTab(t){
   $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
@@ -990,7 +1228,7 @@ drop.ondragleave=()=>drop.classList.remove('over');
 drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');readFile(e.dataTransfer.files[0])};
 $('#file').onchange=e=>{readFile(e.target.files[0]);e.target.value=''};
 $('#btnNew').onclick=()=>$('#file').click();
-$('#btnPlanXlsx').onclick=exportPlan;$('#btnPlanPrint').onclick=printPlan;
+$('#btnPlanXlsx').onclick=exportPlan;$('#btnAllPO').onclick=exportAllPO;$('#btnPlanPrint').onclick=printPlan;
 $('#pQ').oninput=e=>{planView.q=e.target.value;planView.page=0;renderPlanList()};
 $('#pCo').onchange=e=>{planView.co=e.target.value;planView.page=0;renderPlanList()};
 $('#pType').onchange=e=>{planView.type=e.target.value;planView.page=0;renderPlanList()};
@@ -1001,7 +1239,7 @@ $('#planKpis').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;con
   else if(f==='all'){planView.st='all';planView.prio=''}
   else{planView.prio=(planView.prio===f&&planView.st==='open')?'':f;planView.st='open'}
   planView.page=0;renderPlan()};
-$('#tblOrders').onclick=e=>{const tr=e.target.closest('tr[data-oco]');if(!tr)return;planView.co=tr.dataset.oco;planView.type='';planView.prio='';planView.st='open';planView.page=0;renderPlan();$('#planList').scrollIntoView({behavior:'smooth'})};
+$('#tblOrders').onclick=e=>{const po=e.target.closest('[data-po]');if(po){exportPO(po.dataset.po);return}const tr=e.target.closest('tr[data-oco]');if(!tr)return;planView.co=tr.dataset.oco;planView.type='';planView.prio='';planView.st='open';planView.page=0;renderPlan();$('#planList').scrollIntoView({behavior:'smooth'})};
 $('#tab-plan').addEventListener('change',e=>{
   const el=e.target,card=el.closest('.act');if(!card||!el.dataset.act)return;
   const a=planRows.find(x=>x.k===card.dataset.k&&x.type===card.dataset.t);if(!a)return;
@@ -1013,7 +1251,8 @@ $('#drawer').addEventListener('change',e=>{if(e.target.id!=='dNote')return;const
   touch(nkey(r),r,d=>{d.note=e.target.value});renderPlan();toast('اتحفظت الملاحظة')});
 $('#btnXlsx').onclick=exportXlsx;$('#btnCsv').onclick=exportCsv;$('#btnPrint').onclick=doPrint;
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.tab)};
-['#sPeriod','#sStag','#sCover','#sTarget'].forEach(s=>$(s).onchange=()=>{analyze();refreshAll()});
+['#sPeriod','#sStag','#sCover','#sTarget'].forEach(s=>$(s).onchange=()=>{if(s==='#sPeriod'){periodManual=true;periodNote()}saveSettings();analyze();refreshAll()});
+$('#periodHelp').onclick=e=>{if(e.target.id!=='btnAutoPeriod')return;periodManual=false;$('#sPeriod').value=autoPeriod;periodNote();saveSettings();analyze();refreshAll()};
 $('#q').oninput=e=>{view.q=e.target.value;view.page=0;renderItems()};
 $('#fCo').onchange=e=>{view.co=e.target.value;view.page=0;renderItems()};
 $('#fSt').onchange=e=>{view.st=e.target.value;view.page=0;renderItems()};
