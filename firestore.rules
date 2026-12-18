@@ -1,0 +1,30 @@
+rules_version = '2';
+// تحليل الأصناف — مشروع analysis-4fbc7
+// القراءة ورفع شيت جديد: لأي حد (بدون دخول). الحذف والتعديل والملاحظات: للمسؤول بس (حساب الكود).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'admin@analysis.apc.local';
+    }
+    // أي حد يرفع شيت جديد (إنشاء فقط، بحدود حجم). التعديل والحذف للمسؤول بس.
+    match /datasets/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['name','count','chunks','period','incomplete','prev','by','savedAt'])
+                    && request.resource.data.name is string && request.resource.data.name.size() <= 200
+                    && request.resource.data.count is number && request.resource.data.count <= 60000
+                    && request.resource.data.chunks is number && request.resource.data.chunks <= 150
+                    && request.resource.data.savedAt == request.time;
+      allow update, delete: if isAdmin();
+      match /chunks/{c} {
+        allow read: if true;
+        allow create: if request.resource.data.keys().hasOnly(['i','json'])
+                      && request.resource.data.json is string && request.resource.data.json.size() <= 400000;
+        allow update, delete: if isAdmin();
+      }
+    }
+    match /notes/{k} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}
